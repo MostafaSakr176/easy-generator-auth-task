@@ -1,0 +1,14 @@
+{
+  "name": "notes-app",
+  "private": true,
+  "description": "User authentication module with a React client and a NestJS API",
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run start:dev --prefix backend\" \"npm run dev --prefix frontend\"",
+    "test": "npm test --prefix backend && npm run test:e2e --prefix backend && npm test --prefix frontend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend",
+    "db:memory": "npm run db:memory --prefix backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
