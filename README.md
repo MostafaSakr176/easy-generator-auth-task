@@ -130,7 +130,7 @@ Notes belong to the signed-in user and require the same bearer token. A note is 
 | `PATCH` | `/api/notes/:id` | Update the title, the body, or both |
 | `DELETE` | `/api/notes/:id` | Delete one of your notes |
 
-Someone else's note responds with `404`. If `MONGODB_URI` has no database name, the API uses a database named `atlas`.
+Someone else's note responds with `404`. If `MONGODB_URI` has no database name, the API uses a database named `notes_app`.
 
 Validation errors use `400` with `message` as a string or a list of strings. Duplicate emails use `409`. The password hash is never selected by default and is not part of any response.
 

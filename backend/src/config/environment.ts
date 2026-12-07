@@ -31,7 +31,7 @@ export function readEnv(config: ConfigService): AppEnv {
   return { nodeEnv, port, mongoUri, jwtSecret, jwtExpiresIn, corsOrigins, bcryptRounds };
 }
 
-export function ensureDatabaseName(uri: string, databaseName = 'atlas'): string {
+export function ensureDatabaseName(uri: string, databaseName = 'notes_app'): string {
   let parsed: URL;
   try {
     parsed = new URL(uri);

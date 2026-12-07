@@ -13,7 +13,7 @@ I set the scope from the brief and kept the rules that a reviewer will check:
 - NestJS, MongoDB, and at least one protected route. I later required notes CRUD on protected routes as well.
 - A README, plus logging, error handling, tests, CI, and API docs.
 
-I put the MongoDB connection in `backend/.env` and told the agent to store users and notes there. I named the product Notes App and limited that rename to the product. The database name and the JWT issuer stayed `atlas`.
+I put the MongoDB connection in `backend/.env` and told the agent to store users and notes there. I named the product Notes App. The database name is `notes_app`. The JWT issuer stayed `atlas`.
 
 I reviewed the result against the rubric and chose the order of rework:
 
@@ -59,7 +59,7 @@ Asking for a browser check, not only a screenshot, is what confirmed create, edi
 
 **Notes ownership.** A created note could not be updated. The query compared `ownerId` to a string while MongoDB had stored an ObjectId. I required a passing update. `NotesService` now queries `_id` and `ownerId` as ObjectIds, and a bad id returns "Note not found."
 
-**Boot and local run.** Watch mode deleted `dist/main` when incremental compile was on, so `incremental` is false. Port 5173 was already in use on this machine, so I run this app on 5174. My Atlas URI has no database path; startup appends `/atlas` instead of rewriting `.env`.
+**Boot and local run.** Watch mode deleted `dist/main` when incremental compile was on, so `incremental` is false. Port 5173 was already in use on this machine, so I run this app on 5174. My Atlas URI has no database path; startup appends `/notes_app` instead of rewriting `.env`.
 
 ## What I am not claiming
 

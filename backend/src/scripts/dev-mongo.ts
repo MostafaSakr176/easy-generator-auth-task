@@ -2,7 +2,7 @@ import { MongoMemoryServer } from 'mongodb-memory-server';
 
 async function main(): Promise<void> {
   const server = await MongoMemoryServer.create();
-  const uri = server.getUri('atlas');
+  const uri = server.getUri('notes_app');
   process.stdout.write(`MONGODB_URI=${uri}\n`);
   process.stdout.write('Temporary MongoDB is running. Press Ctrl+C to stop.\n');
 

@@ -9,7 +9,7 @@ function configFrom(values: Record<string, string | undefined>): ConfigService {
 
 const valid = {
   NODE_ENV: 'test',
-  MONGODB_URI: 'mongodb://127.0.0.1:27017/atlas',
+  MONGODB_URI: 'mongodb://127.0.0.1:27017/notes_app',
   JWT_SECRET: 'test-secret-must-be-at-least-32-characters',
   JWT_EXPIRES_IN: '1h',
   BCRYPT_ROUNDS: '4',
@@ -18,14 +18,14 @@ const valid = {
 };
 
 describe('ensureDatabaseName', () => {
-  it('adds the atlas database when the URI has none', () => {
+  it('adds the notes_app database when the URI has none', () => {
     expect(ensureDatabaseName('mongodb+srv://user:secret@cluster.example.net/')).toBe(
-      'mongodb+srv://user:secret@cluster.example.net/atlas',
+      'mongodb+srv://user:secret@cluster.example.net/notes_app',
     );
   });
 
   it('keeps a URI that already names a database', () => {
-    const uri = 'mongodb://127.0.0.1:27017/atlas';
+    const uri = 'mongodb://127.0.0.1:27017/notes_app';
     expect(ensureDatabaseName(uri)).toBe(uri);
   });
 });
